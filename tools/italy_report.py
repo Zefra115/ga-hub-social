@@ -43,6 +43,85 @@ def card(im, name, x, y, h, cache, edition=None, label=None):
     return w
 
 
+IT = [(0, 146, 70), (244, 245, 240), (206, 43, 55)]  # verde, bianco, rosso
+
+
+def flag(d, x, y, w=54, h=36, r=6):
+    """Bandiera italiana disegnata (tre bande verticali) con bordo sottile."""
+    bw = w / 3
+    for i, c in enumerate(IT):
+        d.rectangle([x + int(i * bw), y, x + int((i + 1) * bw) - 1, y + h], fill=c)
+    d.rounded_rectangle([x - 1, y - 1, x + w, y + h + 1], r, outline=(20, 22, 30), width=2)
+
+
+def base(n, tot, kicker, title, **kw):
+    """Come P._base, con una slide in più (la copertina d'impatto) e la bandiera accanto al kicker."""
+    im, d, y = P._base(n + 1, tot + 1, kicker, title, **kw)
+    ky = 160  # posizione del kicker in P._base
+    tw = d.textlength(kicker.upper(), font=P._font("semi", 24))
+    flag(d, 64 + int(tw) + 16, ky + 2, 42, 28, 5)
+    return im, d, y
+
+
+def hook(spec, evs, out, cache, tot):
+    """Copertina d'impatto: carte dei vincitori in primo piano, fascia tricolore, titolo grande."""
+    from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
+    W, H = P.SW, P.SH
+    cards = [R.card_image(e["winner_champ"], e.get("winner_edition"), cache) for e in evs]
+    # sfondo: artwork del primo vincitore sfocato e scurito
+    bg = cards[0].resize((W, int(cards[0].height * W / cards[0].width)), Image.LANCZOS).crop((0, 0, W, H))
+    bg = ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(28))).enhance(0.35)
+    im = Image.blend(bg, Image.new("RGB", (W, H), P.BG), 0.35)
+    d = ImageDraw.Draw(im)
+    # fascia tricolore diagonale
+    band = Image.new("RGBA", (W * 2, 120), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(band)
+    for i, c in enumerate(IT):
+        bd.rectangle([0, i * 40, W * 2, i * 40 + 39], fill=c + (235,))
+    band = band.rotate(-14, expand=True, resample=Image.BICUBIC)
+    im.paste(band, (-W // 2, 640), band)
+    # intestazione GA.HUB + logo stagione
+    d.rounded_rectangle([64, 62, 114, 112], 13, fill=P.ACC)
+    d.text((89, 87), "GA", font=P._font("black", 21), fill=P.BG, anchor="mm")
+    d.text((130, 64), P.BRAND, font=P._font("black", 24), fill=P.FG)
+    d.text((130, 92), f"{P.HANDLE} · Grand Archive TCG", font=P._font("reg", 18), fill=P.MUTED)
+    if P.LOGO is not None:
+        im.paste(P.LOGO, (W - 64 - P.LOGO.width, 42), P.LOGO)
+    # titolo
+    flag(d, 64, 168, 84, 56, 8)
+    d.text((168, 196), "ITALY", font=P._font("black", 64), fill=P.FG, anchor="lm")
+    d.text((64, 250), "META REPORT", font=P._font("black", 112), fill=P.FG)
+    d.text((64, 384), spec["hook_line"], font=P._font("bold", 44), fill=P.GOLD)
+    # carte dei vincitori a ventaglio
+    h = 560
+    for i, (c, ang) in enumerate(zip(cards, (7, -7))):
+        w = int(c.width * h / c.height)
+        cc = c.resize((w, h), Image.LANCZOS).convert("RGBA")
+        m = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], int(w * 0.045), fill=255)
+        cc.putalpha(m)
+        pad = 50
+        can = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
+        sh = Image.new("L", can.size, 0)
+        ImageDraw.Draw(sh).rounded_rectangle([pad + 8, pad + 20, pad + w + 8, pad + h + 20], 26, fill=190)
+        can.paste(Image.new("RGBA", can.size, (0, 0, 0, 255)), (0, 0), sh.filter(ImageFilter.GaussianBlur(18)))
+        can.paste(cc, (pad, pad), cc)
+        can = can.rotate(ang, expand=True, resample=Image.BICUBIC)
+        cx = W // 2 + (-190 if i == 0 else 190)
+        im.paste(can, (cx - can.width // 2, 470), can)
+    d = ImageDraw.Draw(im)
+    # nomi dei vincitori sotto le carte
+    for i, e in enumerate(evs):
+        cx = W // 2 + (-190 if i == 0 else 190)
+        d.text((cx, 1150), e["players"][0][1], font=P._font("black", 40), fill=P.FG, anchor="ma")
+        d.text((cx, 1200), f"{e['date_label']} · {e['cover']}", font=P._font("semi", 24), fill=P.MUTED, anchor="ma")
+    d.rounded_rectangle([W - 64 - 220, H - 110, W - 64, H - 50], 30, fill=P.ACC)
+    d.text((W - 64 - 110, H - 80), "swipe →", font=P._font("black", 30), fill=P.BG, anchor="mm")
+    d.text((64, H - 80), f"{len(evs)} events · .asphodel/paradise", font=P._font("semi", 26), fill=P.MUTED, anchor="lm")
+    im.save(os.path.join(out, "slide-1.jpg"), quality=95, subsampling=0)
+    return "slide-1.jpg"
+
+
 def render(spec, out):
     from PIL import ImageDraw
     os.makedirs(out, exist_ok=True)
@@ -62,10 +141,10 @@ def render(spec, out):
             a = arec[pl[2]]
             a[0] += w; a[1] += l; a[2] += d
     ndecks = sum(arch.values())
-    files = []
+    files = [hook(spec, evs, out, cache, TOT)]
 
     # 1 copertina
-    im, d, y = P._base(1, TOT, "Grand Archive TCG · Italy", spec["title"], tsize=74)
+    im, d, y = base(1, TOT, "Grand Archive TCG · Italy", "The numbers", tsize=74)
     d.text((64, y), f"Season: {spec['season']}", font=P._font("semi", 34), fill=P.GOLD)
     y += 70
     stats = [("events", len(evs)), ("decks", ndecks), ("players", len(players))]
@@ -100,10 +179,10 @@ def render(spec, out):
         d.text((cx, yy + 34), e["players"][0][1], font=P._font("black", 36), fill=P.GOLD, anchor="ma")
         d.text((cx, yy + 80), e["players"][0][2], font=P._font("semi", 24), fill=elcol(e["players"][0][2]), anchor="ma")
     P._footer(d, FOOT)
-    files.append("slide-1.jpg"); im.save(os.path.join(out, "slide-1.jpg"), quality=95, subsampling=0)
+    files.append("slide-2.jpg"); im.save(os.path.join(out, "slide-2.jpg"), quality=95, subsampling=0)
 
     # 2 archetipi
-    im, d, y = P._base(2, TOT, f"{len(evs)} events · {ndecks} decks", "Most played archetypes")
+    im, d, y = base(2, TOT, f"{len(evs)} events · {ndecks} decks", "Most played archetypes")
     y += 10
     d.text((P.SW - 64, y), "DECKS      MATCHES", font=P._font("semi", 20), fill=P.MUTED, anchor="ra")
     y += 40
@@ -121,12 +200,12 @@ def render(spec, out):
         y += 92
     d.text((64, y + 10), "Matches = wins-losses(-draws) across both events · small sample", font=P._font("reg", 20), fill=P.MUTED)
     P._footer(d, FOOT)
-    files.append("slide-2.jpg"); im.save(os.path.join(out, "slide-2.jpg"), quality=95, subsampling=0)
+    files.append("slide-3.jpg"); im.save(os.path.join(out, "slide-3.jpg"), quality=95, subsampling=0)
 
     # 3.. un torneo per slide
     for i, e in enumerate(evs):
         n = 3 + i
-        im, d, y = P._base(n, TOT, f"{e['date_label']} · {len(e['players'])} players · {e['venue']}", e["short"], tsize=58)
+        im, d, y = base(n, TOT, f"{e['date_label']} · {len(e['players'])} players · {e['venue']}", e["short"], tsize=58)
         y += 10
         h = 520
         w = card(im, e["winner_champ"], P.SW - 64 - int(h * 0.716), y, h, cache, e.get("winner_edition"), "Winner's champion")
@@ -142,12 +221,12 @@ def render(spec, out):
             d.text((P.SW - 64 - w - 30, yy + 14), f"{w_}-{l_}-{d_}", font=P._font("semi", 26), fill=P.MUTED, anchor="ra")
             yy += 112 if top else 96
         P._footer(d, FOOT)
-        fn = f"slide-{n}.jpg"
+        fn = f"slide-{n + 1}.jpg"
         files.append(fn); im.save(os.path.join(out, fn), quality=95, subsampling=0)
 
     # ultima: the regulars
     n = TOT
-    im, d, y = P._base(n, TOT, "Both events", "The regulars")
+    im, d, y = base(n, TOT, "Both events", "The regulars")
     y += 10
     reg = collections.defaultdict(list)
     for e in evs:
@@ -176,7 +255,7 @@ def render(spec, out):
     d.rounded_rectangle([64, y, P.SW - 64, y + 100], 50, outline=P.GOLD, width=3)
     d.text((P.SW // 2, y + 50), spec["cta"], font=P._font("bold", 30), fill=P.GOLD, anchor="mm")
     P._footer(d, FOOT)
-    fn = f"slide-{n}.jpg"
+    fn = f"slide-{n + 1}.jpg"
     files.append(fn); im.save(os.path.join(out, fn), quality=95, subsampling=0)
     print(json.dumps(files))
 
