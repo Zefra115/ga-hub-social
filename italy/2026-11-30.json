@@ -1,0 +1,636 @@
+{
+ "title": "Italy Meta Report",
+ "season": ".asphodel/paradise",
+ "events": [
+  {
+   "id": "66708",
+   "name": "Store Championship  .ASPHODEL/PARADISE #ITALY",
+   "date": "2026-10-24",
+   "url": "https://grandarchivestats.com/events/66708",
+   "players": [
+    [
+     1,
+     "DanDer",
+     "Water Fractals Diao Chan",
+     "/events/66708/decks/21308",
+     [
+      [
+       "W",
+       "Water Aetherwing Diana"
+      ],
+      [
+       "L",
+       "Wind Razorgale Arisanna"
+      ],
+      [
+       "W",
+       "Fire Coup Ciel"
+      ],
+      [
+       "W",
+       "Water Neos Genesis Tonoris"
+      ],
+      [
+       "W",
+       "Water Aetherwing Diana"
+      ],
+      [
+       "W",
+       "Water Neos Genesis Tonoris"
+      ]
+     ]
+    ],
+    [
+     2,
+     "Zefra",
+     "Water Neos Genesis Tonoris",
+     "/events/66708/decks/16519",
+     [
+      [
+       "W",
+       "Water Fractals Diao Chan"
+      ],
+      [
+       "W",
+       "Wind Allies Vanitas"
+      ],
+      [
+       "W",
+       "Wind Razorgale Arisanna"
+      ],
+      [
+       "L",
+       "Water Fractals Diao Chan"
+      ],
+      [
+       "W",
+       "Wind Razorgale Arisanna"
+      ],
+      [
+       "L",
+       "Water Fractals Diao Chan"
+      ]
+     ]
+    ],
+    [
+     3,
+     "Nagiecu",
+     "Wind Razorgale Arisanna",
+     "/events/66708/decks/24241",
+     [
+      [
+       "W",
+       "Fire Aetherwing Diana"
+      ],
+      [
+       "W",
+       "Water Fractals Diao Chan"
+      ],
+      [
+       "L",
+       "Water Neos Genesis Tonoris"
+      ],
+      [
+       "W",
+       "Fire Coup Ciel"
+      ],
+      [
+       "L",
+       "Water Neos Genesis Tonoris"
+      ]
+     ]
+    ],
+    [
+     4,
+     "Mali",
+     "Water Aetherwing Diana",
+     "/events/66708/decks/3668",
+     [
+      [
+       "L",
+       "Water Fractals Diao Chan"
+      ],
+      [
+       "W",
+       "Fire Aetherwing Diana"
+      ],
+      [
+       "W",
+       "Fire Aetherwing Diana"
+      ],
+      [
+       "W",
+       "Water Luxem Mordred"
+      ],
+      [
+       "L",
+       "Water Fractals Diao Chan"
+      ]
+     ]
+    ],
+    [
+     5,
+     "BluSwab",
+     "Fire Coup Ciel",
+     "/events/66708/decks/25684",
+     [
+      [
+       "W",
+       "Fire Burn Arisanna"
+      ],
+      [
+       "W",
+       "Water Luxem Mordred"
+      ],
+      [
+       "L",
+       "Water Fractals Diao Chan"
+      ],
+      [
+       "L",
+       "Wind Razorgale Arisanna"
+      ]
+     ]
+    ],
+    [
+     6,
+     "Adrexan",
+     "Water Luxem Mordred",
+     "/events/66708/decks/25367",
+     [
+      [
+       "W",
+       "Fire Crescendo Rai"
+      ],
+      [
+       "L",
+       "Fire Coup Ciel"
+      ],
+      [
+       "W",
+       "Wind Allies Vanitas"
+      ],
+      [
+       "L",
+       "Water Aetherwing Diana"
+      ]
+     ]
+    ],
+    [
+     7,
+     "Joysword",
+     "Wind Allies Vanitas",
+     "/events/66708/decks/18049",
+     [
+      [
+       "W",
+       "Fire Aetherwing Diana"
+      ],
+      [
+       "L",
+       "Water Neos Genesis Tonoris"
+      ],
+      [
+       "L",
+       "Water Luxem Mordred"
+      ],
+      [
+       "W",
+       "Fire Aetherwing Diana"
+      ]
+     ]
+    ],
+    [
+     8,
+     "Miriam",
+     "Fire Burn Arisanna",
+     "/events/66708/decks/3854",
+     [
+      [
+       "L",
+       "Fire Coup Ciel"
+      ],
+      [
+       "L",
+       "Fire Aetherwing Diana"
+      ],
+      [
+       "W",
+       "Fire Crescendo Rai"
+      ],
+      [
+       "W",
+       "Water Fractals Diao Chan"
+      ]
+     ]
+    ],
+    [
+     9,
+     "MettChaos",
+     "Fire Crescendo Rai",
+     "/events/66708/decks/29133",
+     [
+      [
+       "L",
+       "Water Luxem Mordred"
+      ],
+      [
+       "W",
+       "Water Fractals Diao Chan"
+      ],
+      [
+       "L",
+       "Fire Burn Arisanna"
+      ],
+      [
+       "W",
+       "Fire Aetherwing Diana"
+      ]
+     ]
+    ],
+    [
+     10,
+     "Monterob",
+     "Fire Aetherwing Diana",
+     "/events/66708/decks/4049",
+     [
+      [
+       "L",
+       "Wind Razorgale Arisanna"
+      ],
+      [
+       "W",
+       "Fire Burn Arisanna"
+      ],
+      [
+       "L",
+       "Water Aetherwing Diana"
+      ],
+      [
+       "L",
+       "Wind Allies Vanitas"
+      ]
+     ]
+    ],
+    [
+     11,
+     "Shirei",
+     "Water Fractals Diao Chan",
+     "/events/66708/decks/4130",
+     [
+      [
+       "L",
+       "Water Neos Genesis Tonoris"
+      ],
+      [
+       "L",
+       "Fire Crescendo Rai"
+      ],
+      [
+       "W",
+       "Fire Aetherwing Diana"
+      ],
+      [
+       "L",
+       "Fire Burn Arisanna"
+      ]
+     ]
+    ],
+    [
+     12,
+     "Parpaplax",
+     "Fire Aetherwing Diana",
+     "/events/66708/decks/26000",
+     [
+      [
+       "L",
+       "Wind Allies Vanitas"
+      ],
+      [
+       "L",
+       "Water Aetherwing Diana"
+      ],
+      [
+       "L",
+       "Water Fractals Diao Chan"
+      ],
+      [
+       "L",
+       "Fire Crescendo Rai"
+      ]
+     ]
+    ]
+   ],
+   "short": ".asphodel/paradise Store Championship",
+   "venue": "Italy",
+   "date_label": "Oct 24",
+   "winner_champ": "Diao Chan, Enchantress",
+   "winner_edition": "HVN",
+   "cover": "Store Champ"
+  },
+  {
+   "id": "69335",
+   "name": "Battleground store championship",
+   "date": "2026-11-21",
+   "url": "https://grandarchivestats.com/events/69335",
+   "players": [
+    [
+     1,
+     "Nagiecu",
+     "Wind Razorgale Arisanna",
+     "/events/69335/decks/24241",
+     [
+      [
+       "W",
+       "Fire Burn Arisanna"
+      ],
+      [
+       "W",
+       "Fire Crux Knight Lorraine, Fire Crux Spirit Ruler Lorraine"
+      ],
+      [
+       "W",
+       "Water Fractals Diao Chan"
+      ],
+      [
+       "I",
+       "Water Fractals Diao Chan"
+      ],
+      [
+       "W",
+       "Fire Burn Arisanna"
+      ],
+      [
+       "W",
+       "Water Fractals Diao Chan"
+      ]
+     ]
+    ],
+    [
+     2,
+     "DanDer",
+     "Water Fractals Diao Chan",
+     "/events/69335/decks/21308",
+     [
+      [
+       "W",
+       "Water Genbu"
+      ],
+      [
+       "D",
+       "Water Neos Genesis Tonoris"
+      ],
+      [
+       "W",
+       "Fire Burn Arisanna"
+      ],
+      [
+       "I",
+       "Wind Razorgale Arisanna"
+      ],
+      [
+       "W",
+       "Water Neos Genesis Tonoris"
+      ],
+      [
+       "L",
+       "Wind Razorgale Arisanna"
+      ]
+     ]
+    ],
+    [
+     3,
+     "Zefra",
+     "Water Neos Genesis Tonoris",
+     "/events/69335/decks/16519",
+     [
+      [
+       "W",
+       "Water Neos Genesis Tonoris"
+      ],
+      [
+       "D",
+       "Water Fractals Diao Chan"
+      ],
+      [
+       "W",
+       "Fire Crux Knight Lorraine, Fire Crux Spirit Ruler Lorraine"
+      ],
+      [
+       "W",
+       "Water Fractals Diao Chan"
+      ],
+      [
+       "L",
+       "Water Fractals Diao Chan"
+      ]
+     ]
+    ],
+    [
+     4,
+     "Miriam",
+     "Fire Burn Arisanna",
+     "/events/69335/decks/3854",
+     [
+      [
+       "L",
+       "Wind Razorgale Arisanna"
+      ],
+      [
+       "B",
+       ""
+      ],
+      [
+       "L",
+       "Water Fractals Diao Chan"
+      ],
+      [
+       "W",
+       "Water Genbu"
+      ],
+      [
+       "L",
+       "Wind Razorgale Arisanna"
+      ]
+     ]
+    ],
+    [
+     5,
+     "Belias",
+     "Fire Crux Knight Lorraine · Fire Crux Spirit Ruler Lorraine",
+     "/events/69335/decks/4051",
+     [
+      [
+       "B",
+       ""
+      ],
+      [
+       "L",
+       "Wind Razorgale Arisanna"
+      ],
+      [
+       "L",
+       "Water Neos Genesis Tonoris"
+      ],
+      [
+       "W",
+       "Fire Slimes Silvie"
+      ]
+     ]
+    ],
+    [
+     6,
+     "Monterob",
+     "Water Fractals Diao Chan",
+     "/events/69335/decks/4049",
+     [
+      [
+       "W",
+       "Wind Umbra Ciel"
+      ],
+      [
+       "W",
+       "Water Aetherwing Diana"
+      ],
+      [
+       "L",
+       "Wind Razorgale Arisanna"
+      ],
+      [
+       "L",
+       "Water Neos Genesis Tonoris"
+      ]
+     ]
+    ],
+    [
+     7,
+     "Shirei",
+     "Water Genbu",
+     "/events/69335/decks/4130",
+     [
+      [
+       "L",
+       "Water Fractals Diao Chan"
+      ],
+      [
+       "W",
+       "Water Neos Genesis Tonoris"
+      ],
+      [
+       "W",
+       "Wind Umbra Ciel"
+      ],
+      [
+       "L",
+       "Fire Burn Arisanna"
+      ]
+     ]
+    ],
+    [
+     8,
+     "Koritsu",
+     "Wind Umbra Ciel",
+     "/events/69335/decks/29329",
+     [
+      [
+       "L",
+       "Water Fractals Diao Chan"
+      ],
+      [
+       "W",
+       "Fire Slimes Silvie"
+      ],
+      [
+       "L",
+       "Water Genbu"
+      ],
+      [
+       "W",
+       "Water Neos Genesis Tonoris"
+      ]
+     ]
+    ],
+    [
+     9,
+     "Mali",
+     "Water Aetherwing Diana",
+     "/events/69335/decks/3668",
+     [
+      [
+       "W",
+       "Fire Slimes Silvie"
+      ],
+      [
+       "L",
+       "Water Fractals Diao Chan"
+      ],
+      [
+       "L",
+       "Water Neos Genesis Tonoris"
+      ],
+      [
+       "B",
+       ""
+      ]
+     ]
+    ],
+    [
+     10,
+     "Alydan",
+     "Water Neos Genesis Tonoris",
+     "/events/69335/decks/3722",
+     [
+      [
+       "L",
+       "Water Neos Genesis Tonoris"
+      ],
+      [
+       "L",
+       "Water Genbu"
+      ],
+      [
+       "W",
+       "Water Aetherwing Diana"
+      ],
+      [
+       "L",
+       "Wind Umbra Ciel"
+      ]
+     ]
+    ],
+    [
+     11,
+     "ElBanano",
+     "Fire Slimes Silvie",
+     "/events/69335/decks/32296",
+     [
+      [
+       "L",
+       "Water Aetherwing Diana"
+      ],
+      [
+       "L",
+       "Wind Umbra Ciel"
+      ],
+      [
+       "B",
+       ""
+      ],
+      [
+       "L",
+       "Fire Crux Knight Lorraine, Fire Crux Spirit Ruler Lorraine"
+      ]
+     ]
+    ]
+   ],
+   "short": "The Battleground Store Championship",
+   "venue": "The Battleground",
+   "date_label": "Nov 21",
+   "winner_champ": "Arisanna, Herbalist Prodigy",
+   "winner_edition": "ALC",
+   "cover": "Battleground SC"
+  }
+ ],
+ "regulars_note": "Same three players on the podium at both events: DanDer, Zefra and Nagiecu just swapped places.",
+ "cta": "Playing in Italy? Tag your store in the comments"
+}

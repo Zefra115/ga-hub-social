@@ -19,6 +19,7 @@ Due filoni, da tenere in conversazioni separate:
 | Script delle news da Discord | `tools/news.py`, stato in `news/state.json` |
 | Rulings 101 (regole per neofiti, carosello settimanale) | `tools/rulings.py`, puntate in `rulings/NNN-slug.json` (fonti verificate su rules.gatcg.com, versione `.md` delle pagine) |
 | Reel del Meta Report (video 1080×1920 animato) | `tools/reel.py`, scene in `reels/AAAA-MM-GG.json`; musica `tools/music.py` → `assets/music/reel-base.wav` |
+| Meta Report Italia (tornei italiani) | `tools/italy_report.py`, spec in `italy/<data>.json`, post in `posts/italy/<data>/`. Eventi italiani da fractalofin.site (pagine `/<SET>/`, bandiera `title="Italy"`), piazzamenti e record da grandarchivestats.com `/events/<id>` (stesso id) |
 | Storico dei post (slide, storie, didascalia, reel) | `posts/AAAA-MM-GG/` |
 | Dati settimanali (bundle, archivio eventi, indice immagini) | solo nell'artifact: `data/bundle.json`, `data/events.json`, `pipeline/imgidx.json`, `cards/sNN.webp` |
 
