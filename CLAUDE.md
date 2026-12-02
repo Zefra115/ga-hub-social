@@ -39,6 +39,7 @@ Passi della procedura:
 6. Carica slide, storie e reel in `posts/<data>/` su main e fa i controlli (`publish_ig.py check`, `reel-check` e `whoami`).
 7. Manda una notifica all'utente e **aspetta il suo ok**.
 8. Se l'utente risponde **«pubblica»**, programma alle 20:00 `publish_ig.py publish`, che pubblica post e storie, e il **reel martedì alle 20:00** (`publish_ig.py reel`). Se risponde **«pubblica solo il post»**, lo stesso comando senza storie. «senza reel» esclude il reel; «reel manuale» manda il martedì alle 19:45 video, copertina e didascalia da caricare a mano con un audio di tendenza.
+   - **Programmazione**: le pubblicazioni differite si programmano **solo** con le attività programmate del server (`send_later` o `create_trigger` di claude-code-remote), mai con CronCreate/timer della sessione, che muoiono quando la sessione si chiude (il reel del 30/11 non è uscito per questo; pubblicato a mano il 2/12). Se gli strumenti del server mancano, lo si dice all'utente e si chiede se pubblicare subito o aspettare un suo «pubblica reel».
 
 ### Reel del Meta Report (martedì)
 - `tools/reel.py --from-bundle bundle.json --spec reels/<data>.json --out reel.mp4`: scene automatiche (apertura con l'archetipo che cresce di più negli ultimi 15 giorni vs stagione, con lo spirit più giocato e il champion di livello più alto; top 3 dei 30 giorni; chi sale/scende; evento più grande con spirit e champion più alto della lista vincitrice girati dal dorso GA HUB; chiusura "Full report + decklist in our Monday post"). Testi nel video in inglese, didascalia in italiano.
